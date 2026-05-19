@@ -34,8 +34,8 @@ if __name__ == '__main__':
     noise_ratios = _parse_list(os.environ.get('NOISE_RATIOS', '0.0,0.05,0.1,0.15,0.2,0.25,0.3'), float)
     noise_alpha = float(os.environ.get('NOISE_ALPHA', 10.0))
 
-    os.makedirs(ROOT_DIR / 'logs', exist_ok=True)
-    log_path = ROOT_DIR / 'logs' / f'{datetime.now().timestamp()}.log'
+    os.makedirs(ROOT_DIR / 'results' / 'logs', exist_ok=True)
+    log_path = ROOT_DIR / 'results' / 'logs' / f'{datetime.now().timestamp()}.log'
     logging.basicConfig(level=logging.INFO, filename=log_path, filemode='a',
                         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
     logger = logging.getLogger(__name__)

@@ -59,9 +59,7 @@ def run_noise_robustness(datasets, seeds, test_size, noise_ratios, alpha=10.0):
     noise_all = pd.DataFrame(frames)
 
     results_dir = ROOT_DIR / 'results'
-    artifacts_dir = ROOT_DIR / 'artifacts'
     os.makedirs(results_dir, exist_ok=True)
-    os.makedirs(artifacts_dir, exist_ok=True)
 
     csv_path = results_dir / 'noise_robustness.csv'
     noise_all.to_csv(csv_path, index=False)
@@ -69,6 +67,6 @@ def run_noise_robustness(datasets, seeds, test_size, noise_ratios, alpha=10.0):
 
     pretty_datasets = [pretty_name(d) for d in datasets]
     plot_noise_robustness(noise_all, pretty_datasets,
-                          artifacts_dir / 'noise_robustness.png')
+                          results_dir / 'noise_robustness.png')
     logger.info(f"::> noise robustness finished in {time.time() - start:.2f}s.\n\n")
     return noise_all

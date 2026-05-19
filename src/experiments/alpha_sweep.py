@@ -31,14 +31,12 @@ def run_alpha_sweep(datasets, seeds, test_size, alphas):
     all_sweep = pd.concat(all_frames, ignore_index=True)
 
     results_dir = ROOT_DIR / 'results'
-    artifacts_dir = ROOT_DIR / 'artifacts'
     os.makedirs(results_dir, exist_ok=True)
-    os.makedirs(artifacts_dir, exist_ok=True)
 
     csv_path = results_dir / 'alpha_sweep.csv'
     all_sweep.to_csv(csv_path, index=False)
     logger.info(f"::> Saved {csv_path}")
 
-    plot_alpha_sensitivity(sweep_by_dataset, artifacts_dir / 'alpha_sensitivity.png')
+    plot_alpha_sensitivity(sweep_by_dataset, results_dir / 'alpha_sensitivity.png')
     logger.info(f"::> alpha sweep finished in {time.time() - start:.2f}s.\n\n")
     return all_sweep

@@ -54,9 +54,7 @@ def run_main_comparison(datasets, seeds, test_size, alpha_per_dataset):
     all_results = pd.concat(frames, ignore_index=True)
 
     results_dir = ROOT_DIR / 'results'
-    artifacts_dir = ROOT_DIR / 'artifacts'
     os.makedirs(results_dir, exist_ok=True)
-    os.makedirs(artifacts_dir, exist_ok=True)
 
     raw_path = results_dir / 'raw_results.csv'
     all_results.to_csv(raw_path, index=False)
@@ -72,9 +70,9 @@ def run_main_comparison(datasets, seeds, test_size, alpha_per_dataset):
 
     pretty_datasets = [pretty_name(d) for d in datasets]
     plot_accuracy_vs_fairness(all_results, pretty_datasets,
-                              artifacts_dir / 'accuracy_vs_fairness.png')
+                              results_dir / 'accuracy_vs_fairness.png')
     plot_fairness_gaps(all_results, pretty_datasets,
-                       artifacts_dir / 'fairness_gaps.png')
+                       results_dir / 'fairness_gaps.png')
 
     logger.info(f"::> Main comparison finished in {time.time() - start:.2f}s.\n\n")
     return all_results, summary
